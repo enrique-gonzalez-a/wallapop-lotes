@@ -1,10 +1,10 @@
 """
 Buscador de lotes en Wallapop (v3).
 Instalación:
-  python3 -m pip install playwright
-  python3 -m playwright install chromium
+ python3 -m pip install playwright
+ python3 -m playwright install chromium
 
-Ejecución:   python3 wallapop_lotes.py    
+ Ejecución:   python3 wallapop_lotes.py    
 
 Flujo:
   1. Busca BUSQUEDA_PRINCIPAL, hace scroll, pulsa "Cargar más" y se detiene
