@@ -8,7 +8,7 @@ El script busca anuncios que cumplan la búsqueda principal, filtra por valoraci
 
 ## Cómo funciona
 
-1. Realiza la búsqueda principal con los filtros de precio y orden configurados, hace scroll y pulsa «Cargar más» hasta llegar a «Similares a tu búsqueda».
+1. Realiza la búsqueda principal con los filtros de precio y orden configurados, hace scroll y pulsa «Cargar más» hasta agotar los resultados o alcanzar `MAX_ANUNCIOS_PRINCIPAL`.
 2. Entra en cada ficha y lee el número de valoraciones del vendedor; descarta los que no alcanzan `MIN_VALORACIONES`.
 3. Abre el perfil del vendedor y busca `BUSQUEDA_2` (y `BUSQUEDA_3` si está definida) con el buscador propio del perfil.
 4. Guarda en `lotes_wallapop.csv` cada pack detectado, con la URL del anuncio principal y los anuncios del vendedor.
