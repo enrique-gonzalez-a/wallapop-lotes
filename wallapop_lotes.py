@@ -78,10 +78,12 @@ JS_RECOGER = """
     if (marker && !(marker.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING)) continue;
     if (soloEnvio) {
       const cont = a.closest('article') || a.closest('section') || a;
-      const txt = ((cont.innerText || '') + ' ' + (a.innerText || '')).toLowerCase();
-      if (!/env[ií]o disponible/.test(txt)) continue;
+      const envio = cont.querySelector(
+        'wallapop-badge[badge-type="shippingAvailable"], wallapop-badge[aria-label*="Envío disponible" i], wallapop-badge[text*="Envío disponible" i]'
+      );
+      if (!envio && !/env[ií]o disponible/i.test(cont.innerHTML)) continue;
     }
-    out.push([a.href, a.innerText || a.getAttribute('title') || '']);
+    out.push([a.href, a.innerText || a.getAttribute('aria-label') || a.getAttribute('title') || '']);
   }
   return { fin: !!marker, items: out };
 }
@@ -153,6 +155,17 @@ def recoger_anuncios(page, solo_envio: bool = False):
 
 def pulsar_cargar_mas(page) -> bool:
     try:
+        # Nuevo frontend: <walla-button text="Cargar más"> con el botón en shadow DOM
+        boton_walla = page.locator('walla-button[text="Cargar más"]').first
+        if boton_walla.count() and boton_walla.is_visible():
+            boton_walla.scroll_into_view_if_needed()
+            try:
+                page.locator('walla-button[text="Cargar más"] >>> button').first.click(timeout=3000)
+            except PWTimeout:
+                boton_walla.evaluate("el => el.shadowRoot?.querySelector('button')?.click()")
+            print("   (pulsado 'Cargar más')")
+            return True
+
         boton = page.locator("button, a, [role=button]").filter(has_text=PATRON_BOTON).first
         if boton.count() and boton.is_visible():
             boton.scroll_into_view_if_needed()
@@ -414,7 +427,7 @@ def main():
             input("Acepta las cookies en el navegador y pulsa Enter aquí para continuar... ")
         pausa(1, 2)
         resultados = scroll_y_recoger(page, MAX_ANUNCIOS_PRINCIPAL, solo_envio=SOLO_CON_ENVIO)
-        resultados = {u: t for u, t in resultados.items() if coincide(t, BUSQUEDA_PRINCIPAL) or not t}
+        # Wallapop ya filtra por BUSQUEDA_PRINCIPAL; no se aplica un filtro extra de título
         lista = list(resultados.items())[:MAX_ANUNCIOS_PRINCIPAL]
         print(f"\nAnuncios principales a revisar: {len(lista)}\n")
 
