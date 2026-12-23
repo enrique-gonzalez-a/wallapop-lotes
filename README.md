@@ -2,6 +2,8 @@
 
 Buscador de lotes de vendedores en Wallapop usando [Playwright](https://playwright.dev/).
 
+El motivo de realizar el script es que debido a los gastos de envío más la comisión de Wallapop, comprar objetos de poco importe cada vez compensa menos. Por ejemplo un objeto que vale 10 eur, puede llegar a valer 17 eur sumando envío más comisiones. Solo compensa si creas lotes, o sea comprar 2 ó 3 objetos al mismo vendedor, creando un lote por los que solo pagas los gastos una vez.
+
 El script busca anuncios que cumplan la búsqueda principal, filtra por valoraciones del vendedor y, para cada vendedor que pasa el filtro, usa el buscador interno de su perfil para encontrar anuncios complementarios. Cuando los encuentra, guarda el resultado en un CSV como **PACK DE 2** o **PACK DE 3**.
 
 ## Cómo funciona
